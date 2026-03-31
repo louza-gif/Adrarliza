@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>adrar liza_portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a08;
+    --surface: #111110;
+    --surface2: #1a1a17;
+    --border: #2a2a25;
+    --accent:pink;
+    --accent2:pink;
+    --text: #e8e6df;
+    --text-muted: #888880;
+    --text-dim: #555550;
+    --red: #e07070;
+   
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+
+
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.97) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-color: var(--border); background: var(--bg); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--text); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-left { 
+    position: relative; 
+    z-index: 2; 
+    max-width: 800px;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto 3rem; 
+    line-height: 1.8;
+  }
+
+  .hero-ctas { 
+    display: flex; 
+    gap: 1.5rem; 
+    justify-content: center; 
+  }
+
+  .btn {
+    display: inline-flex;
+    
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: none;
+  }
+  .btn-primary { background: var(--accent); color: var(--text); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+ 
+  section { padding: 7rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .section-label::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  #about { background: var(--surface); border-top: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface2);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .blog-grid-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .article-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+  }
+  .article-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+  #projects { background: var(--surface); border-top: 1px solid var(--border); }
+  .projects-featured { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.4s;
+  }
+  .project-img{
+position:relative;
+width:100%;
+height:260px;
+overflow:hidden;
+border-radius:20px;
+margin-bottom:20px;
+background:#f8f8f8;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.project-img img{
+position:absolute;
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+opacity:0;
+transition:opacity 1s;
+}
+
+.project-img img.active{
+opacity:1;
+}
+  .project-card:hover { border-color: var(--accent); transform: translateY(-6px); }
+  .project-img img { width: 100%; height: auto; display: block; border-radius: 8px; }
+  .project-body { padding: 1.75rem; }
+
+  .contact { padding: 80px 10%; text-align: center; }
+  .contact form { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: auto; }
+  .contact input, .contact textarea {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+  }
+  .contact button {
+    background: var(--accent);
+    color: #0a0a08;
+    border: none;
+    padding: 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  footer { padding: 3rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.footer-logo a {
+  color:var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.footer-logo a:hover {
+ color:var(--accent) 
+}
+  @media (max-width: 900px) {
+    .about-grid, .projects-featured, .blog-grid-bottom { grid-template-columns: 1fr; }
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+
+
+<nav id="navbar">
+  <a href="#" class="nav-logo"><I>Liza</I><span>Ad.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-left">
+    <h1 class="hero-name">Adrar <em>Liza</em></h1>
+    <p class="hero-desc">Ingénieure en informatique passionnée par le développement d’applications web modernes et performantes. J’aime concevoir des solutions élégantes et centrées sur l’expérience utilisateur, en transformant des idées en projets concrets et innovants. Toujours motivée à apprendre et à évoluer dans le domaine du génie logiciel.</p>
+    <div class="hero-ctas">
+     
+      <a href="#contact" class="btn btn-primary">Me contacter</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">À propos</div>
+    <h2 class="section-title">Qui suis-je <em>vraiment</em> ?</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Je suis <strong>Liza Adrar</strong>, étudiante en ingénierie informatique, spécialité <strong>génie logiciel</strong>, actuellement en troisième année à l’université <em>Abderrahmane Mira de Béjaïa</em>. Âgée de <strong>21 ans</strong>, je suis née le <strong>8 décembre 2005 à Aokas</strong>, et je poursuis mon parcours académique avec sérieux, ambition et détermination.</p>
+        <p>Passionnée par le développement informatique, je m’intéresse particulièrement à la conception d’applications web modernes, performantes et bien structurées. J’aime transformer des idées en solutions concrètes en utilisant différents langages et technologies, tout en respectant les bonnes pratiques du génie logiciel.</p>
+        <p>Au cours de ma formation, j’ai acquis des compétences solides en programmation ainsi qu’en modélisation avec <strong>UML</strong>, ce qui me permet d’analyser, concevoir et structurer efficacement des projets logiciels. J’ai également travaillé avec plusieurs outils et environnements de développement, ce qui renforce ma capacité à m’adapter et à évoluer dans différents contextes techniques.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-right">
+              <div class="timeline-year">2022 — 2023</div>
+              <div class="timeline-title">Diplôme : Baccalauréat</div>
+              <div class="timeline-desc">Titulaire d’un baccalauréat obtenu en 2023 avec mention très bien, avec une moyenne de 16/20.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-info">
+        <div class="info-item"><span>📍</span><div><span class="info-label">Localisation</span><br><span class="info-val">Tichy-bejaia</span></div></div>
+        <div class="info-item"><span>📧</span><div><span class="info-label">Email</span><br><span class="info-val">lizaadrar383@gmail.com</span></div></div>
+        <div class="info-item"><span>🎓</span><div><span class="info-label">Formation</span><br><span class="info-val">Licence 3 -Informatique Ingenieur</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Compétences</div>
+    <p class="section-text">Compétences solides en développement logiciel, programmation (Java, PHP, HTML/CSS/JS), gestion de bases de données et conception de sites web. Capable de travailler sur des projets complets, de l’analyse à la mise en œuvre. </p>
+    <div class="blog-grid-bottom">
+      <a href="#" class="article-card">
+        <span class="article-tag">Frontend</span>
+        <div class="article-title"> Développement Frontend</div>
+        <div class="article-excerpt">Compétences en développement d’interfaces web interactives avec HTML, CSS et JavaScript, créant des sites attractifs et fonctionnels.</div>
+      </a>
+      <a href="#" class="article-card">
+        <span class="article-tag">Backend</span>
+        <div class="article-title">Développement Backend </div>
+        <div class="article-excerpt">Développement backend avec PHP, gestion de bases de données MySQL et environnement local XAMPP pour créer des applications web dynamiques et fonctionnelles.</div>
+      </a>
+      <a href="#" class="article-card">
+       <span class="article-tag">Ingénierie</span>
+        <div class="article-title">Conception & Outils</div>
+         <div class="article-excerpt">
+          Modélisation <strong>UML</strong>, gestion de version avec <strong>Git</strong>, administration <strong>Linux (Ubuntu)</strong> et maîtrise de la virtualisation.
+         </div>
+       </a>
+       <a href="#" class="article-card">
+       <span class="article-tag">Ingénierie</span>
+        <div class="article-title">Développement Logiciel & Programmation Orientée Objet (POO)</div>
+         <div class="article-excerpt">
+         Conception et implémentation d'applications robustes en Java et C++. Maîtrise des concepts fondamentaux de la POO (encapsulation, héritage, polymorphisme) et gestion efficace des structures de données. Expérience pratique dans le débogage et l'optimisation de code source.</div>
+       </a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Projets</div>
+    <h2 class="section-title">Mes projets</h2>
+    <div class="projects-featured">
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-img">
+              <img src="pageAcceuil.png">
+              <img src="connection.png">
+            <img src="acceuil.png">
+            <img src="aceuillens.png">
+              <img src="rserverressource.png">
+                <img src="ens message.png">
+                  <img src="enslistereservatio.png">
+                    <img src="historiquereservatio.png">
+                  <img src="image (7).png">  
+                   <img src="image (2).png">
+                    <img src="Capture d’écran 2025-05-11 191450.png"> 
+                     <img src="Capture d’écran 2025-05-11 191216 (1).png">
+          </div>
+          <div class="project-name">Plateforme de reservation des ressources universitaires</div>
+          <p class="project-desc">Plateforme web professionnelle dédiée aux enseignants et aux directeurs, permettant de réserver et de gérer efficacement les salles, équipements et autres ressources universitaires. Elle offre un accès sécurisé, une interface intuitive et des fonctionnalités de suivi et d’organisation pour optimiser l’utilisation des ressources et faciliter la planification académique.</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-body">
+          <div class="project-img">
+            <img src="cprt-page-accueil-rsrvHotel.jpg">
+            <img src="Capture d’écran 2026-03-30 203729.jpg">
+            <img src="Capture d’écran 2026-03-30 202953.jpg">
+            <img src="Capture d’écran 2026-03-30 203338.jpg">
+            
+            <img src="Capture d’écran 2026-03-30 203236.jpg">
+            <img src="Capture d’écran 2026-03-30 203501.jpg">
+            <img src="Capture d’écran 2026-03-30 203520.jpg">
+            
+          </div>
+          <div class="project-name">Application de reservation d'hotel</div>
+          <p class="project-desc">Application web de réservation d’hôtels permettant aux utilisateurs de rechercher, sélectionner et réserver facilement des chambres. Elle offre une interface intuitive, un système de gestion des disponibilités en temps réel, ainsi qu’un processus sécurisé de paiement et de confirmation, pour une expérience utilisateur fluide et fiable, realiser soulement avec java. </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">Comment je peux vous <em>aider</em></h2>
+    <div class="service-name">Design et creation des site web et application  </div>
+    <p class="section-text">Je crée et développe des sites web ainsi que des applications sur mesure, pensés pour répondre à vos besoins spécifiques. Chaque projet est conçu avec soin, en mettant l’accent sur un design moderne, des fonctionnalités pratiques et une expérience utilisateur optimale, pour garantir des solutions efficaces et adaptées.</p>
+  
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+ <form action="https://formspree.io/f/xaqlozbk" method="POST">
+  <input type="hidden" name="_subject" value="Nouveau message depuis mon portfolio">
+    <input type="hidden" name="_template" value="table">
+    
+    <input type="text" name="nom" placeholder="Votre nom" required>
+    <input type="email" name="email" placeholder="Votre email" required>
+    <textarea name="message" placeholder="Votre message" required></textarea>
+    <button type="submit">Envoyer</button>
+</form>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <a href="https://www.instagram.com/louza1868" target="_blank">📷Lou za</a>
+  </div>
+  <div class="footer-copy">© 2026 Liza adrar</div>
+</footer>
+<script>
+
+
+
+const sliders = document.querySelectorAll(".project-img");
+
+sliders.forEach(slider => {
+    let images = slider.querySelectorAll("img");
+    let index = 0;
+
+    setInterval(() => {
+        images[index].classList.remove("active");
+        index = (index + 1) % images.length;
+        images[index].classList.add("active");
+    }, 3500);
+});
+</script>
+
+
+</body>
+
+</html>
